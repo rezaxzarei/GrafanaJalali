@@ -10,7 +10,6 @@
     "lint": "eslint --cache .",
     "lint:fix": "npm run lint -- --fix && prettier --write --list-different .",
     "e2e": "playwright test",
-    "server": "docker compose up --build",
     "sign": "sign-plugin",
     "package": "rm -rf release && mkdir -p release && cp -R dist release/rezaxzarei-jalali-panel && (cd release && zip -r rezaxzarei-jalali-panel.zip rezaxzarei-jalali-panel)"
   },

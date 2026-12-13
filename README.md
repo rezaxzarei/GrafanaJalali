@@ -1,61 +1,123 @@
 # GrafanaJalali (`rezaxzarei-jalali-panel`)
 
-Standalone Persian (**Jalali / Shamsi**) date panel plugin for **Grafana 12.x and 13.x** (React 19 compatible), scaffolded with `@grafana/create-plugin` using **only public `@grafana/*` APIs**.
+Production-ready Persian (**Jalali / Shamsi**) date panel plugin for **Grafana 12.x and 13.x** (React 19 compatible), built strictly with public `@grafana/*` APIs.
 
-- **Frontend-only** — no backend binary, no database changes, no core patches.
-- **Display conversion only** — all datasource queries stay in standard Unix epoch / Gregorian time.
-- **Three built-in panel modes:**
-  1. **Jalali Time Range Picker (`picker`)** — Persian RTL calendar + `HH:mm:ss` range selector and Jalali quick ranges (**امروز**, **این ماه**, **ماه گذشته**, **امسال**) that update the dashboard time range via `PanelProps.onChangeTimeRange`.
-  2. **Jalali Table (`table`)** — Sortable, paginated table converting all `FieldType.time` columns to Jalali (with Gregorian hover tooltips).
-  3. **Jalali Time Series (`timeseries`)** — `uPlot`-powered multi-series chart with adaptive Jalali X-axis ticks, Persian RTL hover tooltip, legend, and drag-to-zoom (`onChangeTimeRange`).
-- **Panel Options:** Date format (`YYYY/MM/DD`, `YYYY-MM-DD`, `D MMMM YYYY`), Persian or Latin digits, timezone override (defaults to dashboard timezone, fallback `Asia/Tehran`), show seconds, Gregorian tooltip toggle.
-- **Light & Dark Themes:** Built with `useTheme2()` / `useStyles2()` from `@grafana/ui` and scoped `dir="rtl"`.
+- **Frontend-only:** No backend binary, no database changes, no Grafana core modifications.
+- **Display-only conversion:** All datasource queries and dashboard time ranges stay in standard Unix epoch / Gregorian time, ensuring full compatibility with Prometheus, Loki, InfluxDB, PostgreSQL, Zabbix, and any other Grafana datasource.
+- **Themes & RTL:** Native Light and Dark Grafana theme support (`useTheme2` / `useStyles2`) with scoped Persian RTL layout.
 
 ---
 
-## What a Grafana Plugin Cannot Do
+## Panel Modes
 
-Using public plugin APIs (without unsupported DOM hacks):
-- A plugin **cannot replace** Grafana's built-in top-bar time picker.
-- A plugin **cannot rewrite** dates or axis labels inside core Grafana panels (core Time Series, core Table, Logs, Alerting).
+Add **Jalali (Shamsi) Date Panel** to any dashboard and select one of three modes in **Panel options → View Mode**:
 
-Instead, drop a `Jalali (Shamsi) Date Panel` in **Picker** mode at the top of your dashboard to drive the dashboard time range, and use **Table** / **Time Series** modes for Jalali visualizations. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+| Mode | Purpose |
+|---|---|
+| **انتخابگر بازه زمانی (`picker`)** | Persian RTL calendar & `HH:mm:ss` range picker plus Jalali quick ranges (**امروز**, **این ماه**, **ماه گذشته**, **امسال**). Updates the dashboard time range via `onChangeTimeRange` so all panels on the dashboard re-query automatically. |
+| **جدول شمسی (`table`)** | Sortable, paginated table that automatically detects `FieldType.time` columns and renders timestamps in Jalali (with optional Gregorian hover tooltips). |
+| **نمودار سری زمانی (`timeseries`)** | `uPlot`-powered multi-series chart with adaptive Jalali X-axis ticks, Persian RTL hover tooltip, legend, and drag-to-zoom. |
 
----
+### Panel Options
 
-## Development (Docker + Hot Reload)
-
-```bash
-npm install
-npm run dev
-```
-
-In a second terminal, start Grafana 13 with the pre-provisioned Jalali demo dashboard:
-
-```bash
-docker compose up --build
-```
-
-Open `http://localhost:3000` (default credentials: `admin` / `admin`) and open **Jalali (Shamsi) Demo Dashboard**.
+| Option | Values / Default |
+|---|---|
+| **Date Format** | `YYYY/MM/DD` (default), `YYYY-MM-DD`, `D MMMM YYYY` |
+| **Digits** | Persian (`۰۱۲۳۴۵۶۷۸۹`, default) or Latin (`0123456789`) |
+| **Time Zone Override** | Optional IANA timezone; when blank, uses the dashboard timezone and falls back to `Asia/Tehran` |
+| **Show Seconds** | On / Off |
+| **Gregorian Tooltip** | On / Off (hover any Jalali timestamp to view the exact Gregorian equivalent) |
 
 ---
 
-## Automated Tests & React 19 Check
+## Production Build & Packaging
 
-Unit tests verify leap-year boundaries (`1399/12/30 = 2021-03-20`, `1403/01/01 = 2024-03-20`, `1403/12/30 = 2025-03-20`, `1404/01/01 = 2025-03-21`), Nowruz quick ranges (`thisMonth`, `lastMonth`, `thisYear`), `Asia/Tehran` midnight & pre-2022 DST transitions, and React panel rendering:
+Requires **Node.js >= 24.5** on your build machine (not required on the Grafana server):
 
 ```bash
-npm run test:ci
-npm run typecheck
+git clone git@github.com:rezaxzarei/GrafanaJalali.git
+cd GrafanaJalali
+npm ci
 npm run build
-npx -y @grafana/react-detect@latest
+npm run package
 ```
+
+This outputs the production bundle in `dist/` and the distributable archive at `release/rezaxzarei-jalali-panel.zip`.
 
 ---
 
-## Packaging & Private Signing
+## Production Deployment
 
-See [docs/INSTALL.md](docs/INSTALL.md) for full packaging (`npm run package`), private plugin signing (`npx @grafana/sign-plugin@latest --rootUrls ...`), and production installation steps.
+### 1. Private Plugin Signing (Recommended)
+
+Grafana verifies plugin signatures in production. To sign `dist/` for your private Grafana URL(s):
+
+```bash
+export GRAFANA_ACCESS_POLICY_TOKEN="<your-grafana-cloud-token>"
+npx @grafana/sign-plugin@latest --rootUrls https://grafana.example.com
+npm run package
+```
+
+Verify `dist/MANIFEST.txt` exists before deploying.
+
+### 2. Linux (`grafana-server`)
+
+```bash
+sudo unzip release/rezaxzarei-jalali-panel.zip -d /var/lib/grafana/plugins/
+sudo chown -R grafana:grafana /var/lib/grafana/plugins/rezaxzarei-jalali-panel
+sudo systemctl restart grafana-server
+```
+
+### 3. Docker / Kubernetes (Production)
+
+Mount the extracted `rezaxzarei-jalali-panel/` directory read-only into `/var/lib/grafana/plugins/rezaxzarei-jalali-panel`:
+
+```yaml
+services:
+  grafana:
+    image: grafana/grafana:13.0.0
+    volumes:
+      - ./rezaxzarei-jalali-panel:/var/lib/grafana/plugins/rezaxzarei-jalali-panel:ro
+```
+
+### 4. Unsigned Internal / Air-Gapped Deployment
+
+If you deploy without signing `MANIFEST.txt`, explicitly allowlist the plugin ID in `/etc/grafana/grafana.ini`:
+
+```ini
+[plugins]
+allow_loading_unsigned_plugins = rezaxzarei-jalali-panel
+```
+
+Or via environment variable:
+
+```bash
+GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=rezaxzarei-jalali-panel
+```
+
+Restart Grafana after changing the configuration.
+
+---
+
+## Known Limitations
+
+Using public Grafana plugin APIs (without unsupported DOM hacks):
+- A plugin **cannot replace** Grafana's built-in top-bar time picker.
+- A plugin **cannot modify** dates or axes inside core Grafana panels (core Time Series, core Table, Logs, Alerting).
+
+See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for details.
+
+---
+
+## Verification & Unit Tests
+
+```bash
+npm run lint
+npm run typecheck
+npm run test:ci
+```
+
+Tests verify leap-year boundaries (`1399/12/30`, `1403/01/01`, `1403/12/30`, `1404/01/01`), Nowruz quick ranges (`thisMonth` / `lastMonth` / `thisYear`), `Asia/Tehran` midnight & pre-2022 DST transitions, and React panel rendering.
 
 ---
 
