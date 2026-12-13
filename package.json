@@ -1,5 +1,5 @@
 {
-  "name": "rezaxzarei-jalali-panel",
+  "name": "rezaxzarei-grafanajalali",
   "version": "1.0.0",
   "scripts": {
     "build": "webpack -c ./.config/webpack/webpack.config.ts --env production",
@@ -11,7 +11,7 @@
     "lint:fix": "npm run lint -- --fix && prettier --write --list-different .",
     "e2e": "playwright test",
     "sign": "sign-plugin",
-    "package": "rm -rf release && mkdir -p release && cp -R dist release/rezaxzarei-jalali-panel && (cd release && zip -r rezaxzarei-jalali-panel.zip rezaxzarei-jalali-panel)"
+    "package": "rm -rf release && mkdir -p release && cp -R dist release/rezaxzarei-grafanajalali && (cd release && zip -r rezaxzarei-grafanajalali.zip rezaxzarei-grafanajalali)"
   },
   "author": "Rezaxzarei",
   "license": "MIT",

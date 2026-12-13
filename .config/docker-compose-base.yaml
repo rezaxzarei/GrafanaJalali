@@ -1,7 +1,7 @@
 services:
   grafana:
     user: root
-    container_name: 'rezaxzarei-jalali-panel'
+    container_name: 'rezaxzarei-grafanajalali'
 
     build:
       context: .
@@ -14,13 +14,13 @@ services:
     ports:
       - 3000:3000/tcp
     volumes:
-      - ../dist:/var/lib/grafana/plugins/rezaxzarei-jalali-panel
+      - ../dist:/var/lib/grafana/plugins/rezaxzarei-grafanajalali
       - ../provisioning:/etc/grafana/provisioning
-      - ..:/root/rezaxzarei-jalali-panel
+      - ..:/root/rezaxzarei-grafanajalali
 
     environment:
       NODE_ENV: development
-      GF_LOG_FILTERS: plugin.rezaxzarei-jalali-panel:debug
+      GF_LOG_FILTERS: plugin.rezaxzarei-grafanajalali:debug
       GF_LOG_LEVEL: debug
       GF_DATAPROXY_LOGGING: 1
-      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: rezaxzarei-jalali-panel
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: rezaxzarei-grafanajalali

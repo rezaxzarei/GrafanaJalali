@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
   "type": "panel",
   "name": "Jalali (Shamsi) Date Panel",
-  "id": "rezaxzarei-jalali-panel",
+  "id": "rezaxzarei-grafanajalali",
   "info": {
     "keywords": ["panel", "jalali", "shamsi", "persian", "calendar", "iran", "time-series", "table"],
     "description": "Persian (Jalali/Shamsi) date range picker, table, and time series panel for Grafana 12.x and 13.x.",

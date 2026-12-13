@@ -1,4 +1,4 @@
-# GrafanaJalali (`rezaxzarei-jalali-panel`)
+# GrafanaJalali (`rezaxzarei-grafanajalali`)
 
 Production-ready Persian (**Jalali / Shamsi**) date panel plugin for **Grafana 12.x and 13.x** (React 19 compatible), built strictly with public `@grafana/*` APIs.
 
@@ -42,7 +42,7 @@ npm run build
 npm run package
 ```
 
-This outputs the production bundle in `dist/` and the distributable archive at `release/rezaxzarei-jalali-panel.zip`.
+This outputs the production bundle in `dist/` and the distributable archive at `release/rezaxzarei-grafanajalali.zip`.
 
 ---
 
@@ -63,21 +63,21 @@ Verify `dist/MANIFEST.txt` exists before deploying.
 ### 2. Linux (`grafana-server`)
 
 ```bash
-sudo unzip release/rezaxzarei-jalali-panel.zip -d /var/lib/grafana/plugins/
-sudo chown -R grafana:grafana /var/lib/grafana/plugins/rezaxzarei-jalali-panel
+sudo unzip release/rezaxzarei-grafanajalali.zip -d /var/lib/grafana/plugins/
+sudo chown -R grafana:grafana /var/lib/grafana/plugins/rezaxzarei-grafanajalali
 sudo systemctl restart grafana-server
 ```
 
 ### 3. Docker / Kubernetes (Production)
 
-Mount the extracted `rezaxzarei-jalali-panel/` directory read-only into `/var/lib/grafana/plugins/rezaxzarei-jalali-panel`:
+Mount the extracted `rezaxzarei-grafanajalali/` directory read-only into `/var/lib/grafana/plugins/rezaxzarei-grafanajalali`:
 
 ```yaml
 services:
   grafana:
     image: grafana/grafana:13.0.0
     volumes:
-      - ./rezaxzarei-jalali-panel:/var/lib/grafana/plugins/rezaxzarei-jalali-panel:ro
+      - ./rezaxzarei-grafanajalali:/var/lib/grafana/plugins/rezaxzarei-grafanajalali:ro
 ```
 
 ### 4. Unsigned Internal / Air-Gapped Deployment
@@ -86,13 +86,13 @@ If you deploy without signing `MANIFEST.txt`, explicitly allowlist the plugin ID
 
 ```ini
 [plugins]
-allow_loading_unsigned_plugins = rezaxzarei-jalali-panel
+allow_loading_unsigned_plugins = rezaxzarei-grafanajalali
 ```
 
 Or via environment variable:
 
 ```bash
-GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=rezaxzarei-jalali-panel
+GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=rezaxzarei-grafanajalali
 ```
 
 Restart Grafana after changing the configuration.
