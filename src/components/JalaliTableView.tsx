@@ -32,7 +32,7 @@ export const JalaliTableView: React.FC<JalaliTableViewProps> = ({ frames, option
   const safeFrameIdx = frameIdx < frames.length ? frameIdx : 0;
   const frame = frames[safeFrameIdx];
 
-  const pageSize = Math.max(5, options.pageSize || 25);
+  const pageSize = Math.min(500, Math.max(5, Math.floor(Number(options.pageSize) || 25)));
 
   const sortedRowIndices = useMemo(() => {
     if (!frame || frame.length === 0) {

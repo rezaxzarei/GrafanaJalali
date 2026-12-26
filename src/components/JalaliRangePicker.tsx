@@ -94,10 +94,12 @@ export const JalaliRangePicker: React.FC<JalaliRangePickerProps> = ({
   }, [fromMs, toMs, effectiveTimeZone, options.dateFormat, options.digits, options.showSeconds]);
 
   const draftRange = useMemo(() => {
+    const safeFromDay = Math.min(fromState.day, jalaliMonthLength(fromState.year, fromState.month));
+    const safeToDay = Math.min(toState.day, jalaliMonthLength(toState.year, toState.month));
     const draftFromMs = jalaliDateTimeToEpochMs(
       fromState.year,
       fromState.month,
-      fromState.day,
+      safeFromDay,
       fromState.hour,
       fromState.minute,
       fromState.second,
@@ -106,7 +108,7 @@ export const JalaliRangePicker: React.FC<JalaliRangePickerProps> = ({
     const draftToMs = jalaliDateTimeToEpochMs(
       toState.year,
       toState.month,
-      toState.day,
+      safeToDay,
       toState.hour,
       toState.minute,
       toState.second,

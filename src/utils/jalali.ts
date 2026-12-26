@@ -32,6 +32,8 @@ export const PERSIAN_WEEKDAY_NAMES = [
 export const PERSIAN_WEEKDAY_SHORT = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'] as const;
 
 const PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+const MAX_FORMATTER_CACHE_SIZE = 32;
+const TIMEZONE_PATTERN = /^[A-Za-z0-9_\/+-]+$/;
 const formatterCache = new Map<string, Intl.DateTimeFormat>();
 
 export interface JalaliDateTimeParts {
@@ -83,6 +85,9 @@ export function applyDigits(value: string, digits: DigitStyle = 'fa'): string {
 }
 
 function isValidTimeZone(tz: string): boolean {
+  if (tz.length === 0 || tz.length > 64 || !TIMEZONE_PATTERN.test(tz)) {
+    return false;
+  }
   try {
     new Intl.DateTimeFormat('en-US', { timeZone: tz });
     return true;
@@ -130,6 +135,12 @@ export function resolveEffectiveTimeZone(panelOverride?: string, dashboardTimeZo
 function getCachedFormatter(key: string, locale: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
   let fmt = formatterCache.get(key);
   if (!fmt) {
+    if (formatterCache.size >= MAX_FORMATTER_CACHE_SIZE) {
+      const oldestKey = formatterCache.keys().next().value;
+      if (oldestKey !== undefined) {
+        formatterCache.delete(oldestKey);
+      }
+    }
     fmt = new Intl.DateTimeFormat(locale, options);
     formatterCache.set(key, fmt);
   }
@@ -172,6 +183,7 @@ interface WallClockGregorian {
 }
 
 export function getGregorianWallClockParts(epochMs: number, timeZone: string): WallClockGregorian {
+  const safeEpochMs = Number.isFinite(epochMs) ? epochMs : 0;
   const tz = resolveEffectiveTimeZone(timeZone);
   const fmt = getCachedFormatter(`greg:${tz}`, 'en-US', {
     timeZone: tz,
@@ -187,7 +199,7 @@ export function getGregorianWallClockParts(epochMs: number, timeZone: string): W
   });
 
   const map: Record<string, string> = {};
-  for (const part of fmt.formatToParts(new Date(epochMs))) {
+  for (const part of fmt.formatToParts(new Date(safeEpochMs))) {
     if (part.type !== 'literal') {
       map[part.type] = part.value;
     }
