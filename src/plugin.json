@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "Jalali (Shamsi) Date Panel",
+  "id": "rezaxzarei-grafanajalali",
+  "info": {
+    "keywords": ["panel", "jalali", "shamsi", "persian", "calendar", "iran", "time-series", "table"],
+    "description": "Persian (Jalali/Shamsi) date range picker, table, and time series panel for Grafana 12.x and 13.x.",
+    "author": {
+      "name": "Rezaxzarei",
+      "url": "https://github.com/rezaxzarei"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [
+      {
+        "name": "GitHub Repository",
+        "url": "https://github.com/rezaxzarei/GrafanaJalali"
+      },
+      {
+        "name": "License (MIT)",
+        "url": "https://github.com/rezaxzarei/GrafanaJalali/blob/main/LICENSE"
+      }
+    ],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=12.0.0",
+    "plugins": []
+  }
+}
