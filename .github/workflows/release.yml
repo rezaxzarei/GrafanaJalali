@@ -15,8 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
-      - uses: grafana/plugin-actions/build-plugin@build-plugin/v2.0.0
+      - uses: grafana/plugin-actions/build-plugin@0247ace8990d6b0f9a62e9bffb00232798b360d3 # build-plugin/v2.0.0

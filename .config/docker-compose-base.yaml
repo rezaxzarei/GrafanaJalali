@@ -1,6 +1,5 @@
 services:
   grafana:
-    user: root
     container_name: 'rezaxzarei-grafanajalali'
 
     build:
@@ -10,17 +9,12 @@ services:
         grafana_repository: ${GRAFANA_REPOSITORY:-}
         grafana_version: ${GRAFANA_VERSION:-13.2.4}
         development: ${DEVELOPMENT:-false}
-        anonymous_auth_enabled: ${ANONYMOUS_AUTH_ENABLED:-true}
+        anonymous_auth_enabled: ${ANONYMOUS_AUTH_ENABLED:-false}
     ports:
-      - 3000:3000/tcp
+      - 127.0.0.1:3000:3000/tcp
     volumes:
-      - ../dist:/var/lib/grafana/plugins/rezaxzarei-grafanajalali
-      - ../provisioning:/etc/grafana/provisioning
-      - ..:/root/rezaxzarei-grafanajalali
+      - ../dist:/var/lib/grafana/plugins/rezaxzarei-grafanajalali:ro
 
     environment:
-      NODE_ENV: development
-      GF_LOG_FILTERS: plugin.rezaxzarei-grafanajalali:debug
-      GF_LOG_LEVEL: debug
-      GF_DATAPROXY_LOGGING: 1
+      GF_LOG_FILTERS: plugin.rezaxzarei-grafanajalali:info
       GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: rezaxzarei-grafanajalali

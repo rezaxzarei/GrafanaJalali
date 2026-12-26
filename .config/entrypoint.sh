@@ -1,11 +1,10 @@
 #!/bin/sh
 
-if [ "${DEV}" = "false" ]; then
-    echo "Starting test mode"
+if [ "${DEV}" != "true" ]; then
     exec /run.sh
 fi
 
-echo "Starting development mode"
+export GF_DEFAULT_APP_MODE="development"
 
 if grep -i -q alpine /etc/issue; then
     exec /usr/bin/supervisord -c /etc/supervisord.conf
@@ -15,4 +14,3 @@ else
     echo 'ERROR: Unsupported base image'
     exit 1
 fi
-
