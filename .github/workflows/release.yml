@@ -19,4 +19,4 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: grafana/plugin-actions/build-plugin@0247ace8990d6b0f9a62e9bffb00232798b360d3 # build-plugin/v2.0.0
+      - uses: grafana/plugin-actions/build-plugin@6b74d14679f623ae4574fc42419e7407d5a4fc16 # build-plugin/v2.0.3
