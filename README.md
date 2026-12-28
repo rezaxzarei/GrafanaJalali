@@ -1,5 +1,6 @@
 <div align="center">
-![Uploading GrafanaJalali.jpg…]()
+  <img width="5120" height="2560" alt="GrafanaJalali" src="https://github.com/user-attachments/assets/f2671118-0b47-4f34-9b10-67a4630465bc" />
+
 
 # GrafanaJalali
 
